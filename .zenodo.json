@@ -1,0 +1,33 @@
+{
+  "title": "Single-Strand DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound (sigma = 4)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Five independently dual-verified native single-strand, non-canonical DNA (sigma = 4) k-mer minimizer orders (k = 1 mod w): three orders attaining the exact Kille et al. (Bioinformatics 2025) forward-scheme lower bound with gap 0 ((4,3,2)=616/1024, (4,4,3)=7024/16384, (4,5,2)=9364/16384) and two dual-verified upper-bound witnesses (optimality open) improving pinned reproduced OrensteinLab/Minimizers (GreedyMini, commit 7b9430fc) baselines ((4,5,4)=87385/262144 gap +1, (4,6,5)=1143921/4194304 gap +17), with dual clean-room Python verifiers (V1 and blind de Bruijn V2) enforcing strict minimizer mode and rejecting non-minimizer forward schemes, baseline reconstruction script, 24-encoding non-product verifier, and manuscript. Code/verifiers: MIT License; witnesses and manuscript: CC-BY-4.0. Repository: https://github.com/hamiltoneyeinc/dna-minimizer-certs",
+  "creators": [
+    {
+      "name": "Hamilton, Christopher",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "other-open",
+  "notes": "Mixed-license archive: verifiers and scripts under MIT (LICENSE); certified witness JSONs, baselines, and manuscript under CC-BY-4.0 (LICENSE-DATA).",
+  "keywords": [
+    "DNA minimizers",
+    "k-mer sampling",
+    "forward sampling schemes",
+    "bioinformatics",
+    "exact verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/hamiltoneyeinc/dna-minimizer-certs/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btae736",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

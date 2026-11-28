@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound"
+message: "Mixed-license release: verifiers and scripts are MIT; certified witness JSONs, baselines, and manuscript are CC-BY-4.0. Please cite this release and its Zenodo DOI."
+type: software
+version: "1.0.0"
+date-released: "2026-11-28"
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    name-suffix: "O.D."
+    email: christopherhamiltonresearch@gmail.com
+    affiliation: Independent Researcher
+repository-code: "https://github.com/hamiltoneyeinc/dna-minimizer-certs"
+url: "https://hamiltoneyeinc.github.io/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - DNA minimizers
+  - k-mer sampling
+  - forward sampling schemes
+  - bioinformatics
+  - exact verification
