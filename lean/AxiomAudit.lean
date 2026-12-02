@@ -1,0 +1,15 @@
+import DnaMinimizerCerts
+
+#print axioms DnaMinimizerCerts.windowPick_spec
+#print axioms DnaMinimizerCerts.minimizer_is_forward
+#print axioms DnaMinimizerCerts.isBijection_of_MSB
+#print axioms DnaMinimizerCerts.chargedChunkMSB_eq_chargedCount
+#print axioms DnaMinimizerCerts.kille_values_dna
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_3_2_isBijection
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_3_2_exact_kille
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_4_3_isBijection
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_4_3_exact_kille
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_5_2_isBijection
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_5_2_exact_kille
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_5_4_isBijection
+#print axioms DnaMinimizerCerts.Witnesses.dna_4_6_5_isBijection

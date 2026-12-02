@@ -1,8 +1,9 @@
 {
   "title": "Single-Strand DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound (sigma = 4)",
   "upload_type": "software",
-  "version": "1.0.0",
-  "description": "Five independently dual-verified native single-strand, non-canonical DNA (sigma = 4) k-mer minimizer orders (k = 1 mod w): three orders attaining the exact Kille et al. (Bioinformatics 2025) forward-scheme lower bound with gap 0 ((4,3,2)=616/1024, (4,4,3)=7024/16384, (4,5,2)=9364/16384) and two dual-verified upper-bound witnesses (optimality open) improving pinned reproduced OrensteinLab/Minimizers (GreedyMini, commit 7b9430fc) baselines ((4,5,4)=87385/262144 gap +1, (4,6,5)=1143921/4194304 gap +17), with dual clean-room Python verifiers (V1 and blind de Bruijn V2) enforcing strict minimizer mode and rejecting non-minimizer forward schemes, baseline reconstruction script, 24-encoding non-product verifier, and manuscript. Code/verifiers: MIT License; witnesses and manuscript: CC-BY-4.0. Repository: https://github.com/hamiltoneyeinc/dna-minimizer-certs",
+  "version": "1.1.0",
+  "publication_date": "2026-11-30",
+  "description": "Five independently dual-verified native single-strand, non-canonical DNA (sigma = 4) k-mer minimizer orders (k = 1 mod w), now upgraded in v1.1.0 with a standalone zero-Mathlib Lean 4 (v4.33.1) kernel certification package (lean/DnaMinimizerCerts; zero sorry, zero native_decide, constructive axioms [propext, Quot.sound] only): proves the universal forward-scheme theorem (minimizer_is_forward), strict bijections for all 5 orders, and exact cyclic charged-context counts matching the Kille et al. (Bioinformatics 2025) forward-scheme lower-bound formula (gap 0) for (4,3,2)=616/1024, (4,4,3)=7024/16384, and (4,5,2)=9364/16384, alongside dual clean-room Python verifiers for all 5 orders including (4,5,4)=87385/262144 and (4,6,5)=1143921/4194304. Code/Lean/verifiers: MIT License; witnesses and manuscript: CC-BY-4.0. Repository: https://github.com/hamiltoneyeinc/dna-minimizer-certs",
   "creators": [
     {
       "name": "Hamilton, Christopher",
@@ -20,7 +21,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hamiltoneyeinc/dna-minimizer-certs/tree/v1.0.0",
+      "identifier": "https://github.com/hamiltoneyeinc/dna-minimizer-certs/tree/v1.1.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

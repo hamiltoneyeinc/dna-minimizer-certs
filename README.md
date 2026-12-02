@@ -24,6 +24,21 @@ Five dual-verified single-strand, non-canonical native DNA (`sigma = 4`) `k`-mer
 - Testing all `4! = 24` alphabet bijections `Sigma -> {0,1}^2` confirms none of our five certified DNA rank arrays factorizes as a bit-plane product (`verifiers/check_non_product.py`).
 - Separately from `GreedyMini`'s odd-bit UHS + even-bit lexicographic extension, exhaustive enumeration over all `8! = 40,320` binary `(2,3,2)` orders shows `1,872` of `3,668` exact binary orders (density `20/32`) self-product lift to exact `(4,3,2) = 616`. For `w >= 3`, bounded simulated-annealing search over self-product lifts reached minimum gaps of `+2` (`7,026`), `+66` (`87,450`), and `+848` (`1,144,752`) — empirical evidence only; no impossibility claim.
 
+## Lean 4 Kernel Verification (`v1.1.0`, Zero Mathlib)
+
+The standalone pure Lean 4 (`v4.33.1`, `Init` only — zero Mathlib, zero `sorry`, zero `native_decide`, zero `Classical.choice`: axioms `[propext, Quot.sound]` only) package in [`lean/`](lean/) formally proves:
+- `minimizer_is_forward`: every linear-order minimizer is a valid forward sampling scheme for all `k`, `w >= 2`, and rank functions;
+- `dna_4_3_2_bijection` .. `dna_4_6_5_bijection`: strict bijection validity for all five DNA minimizer witnesses;
+- `dna_4_3_2_exact_kille` (`616/1024`), `dna_4_4_3_exact_kille` (`7024/16384`), and `dna_4_5_2_exact_kille` (`9364/16384`): exact cyclic charged-context counts matching the Kille forward-scheme lower bound (`kille_values_dna`, gap `0`).
+
+```bash
+cd lean
+lake build
+lake env lean AxiomAudit.lean
+```
+
+Full axiom output across all 13 audited theorems is recorded in [`lean/AXIOM_AUDIT.txt`](lean/AXIOM_AUDIT.txt).
+
 ## One-Command Independent Verification
 
 ```bash
@@ -47,7 +62,7 @@ python3 verify_all.py
   author  = {Hamilton, Christopher},
   title   = {Single-Strand DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound (sigma = 4)},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   doi     = {10.5281/zenodo.24637268},
   url     = {https://github.com/hamiltoneyeinc/dna-minimizer-certs}
 }

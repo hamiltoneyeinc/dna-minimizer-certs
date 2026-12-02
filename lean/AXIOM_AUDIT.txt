@@ -1,0 +1,13 @@
+'DnaMinimizerCerts.windowPick_spec' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.minimizer_is_forward' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.isBijection_of_MSB' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.chargedChunkMSB_eq_chargedCount' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.kille_values_dna' does not depend on any axioms
+'DnaMinimizerCerts.Witnesses.dna_4_3_2_isBijection' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_3_2_exact_kille' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_4_3_isBijection' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_4_3_exact_kille' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_5_2_isBijection' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_5_2_exact_kille' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_5_4_isBijection' depends on axioms: [propext, Quot.sound]
+'DnaMinimizerCerts.Witnesses.dna_4_6_5_isBijection' depends on axioms: [propext, Quot.sound]
