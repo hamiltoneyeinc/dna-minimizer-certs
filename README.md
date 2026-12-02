@@ -2,7 +2,7 @@
 
 **Author:** Christopher Hamilton, O.D. (Independent Researcher)  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
-**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24637268`](https://doi.org/10.5281/zenodo.24637268)  
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24637267`](https://doi.org/10.5281/zenodo.24637267)  
 **Manuscript:** [paper/main.pdf](paper/main.pdf) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
 
 Five dual-verified single-strand, non-canonical native DNA (`sigma = 4`) `k`-mer minimizer orders (`k = 1 mod w`, strict bijections on `0..4^k-1`) evaluated under exact cyclic charged-context density on uniform i.i.d. DNA sequences with leftmost tie-breaking. Two clean-room verifiers (`verifiers/verifier_v1.py` and blind de Bruijn walk-identity `verifiers/verifier_v2.py`) certify all five witnesses while strictly enforcing `mode == "minimizer"` and rejecting non-minimizer forward schemes (`f'(s) = 1 - f(reverse(s))` negative test in `verify_all.py`).
@@ -63,7 +63,7 @@ python3 verify_all.py
   title   = {Single-Strand DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound (sigma = 4)},
   year    = {2026},
   version = {1.1.0},
-  doi     = {10.5281/zenodo.24637268},
+  doi     = {10.5281/zenodo.24637267},
   url     = {https://github.com/hamiltoneyeinc/dna-minimizer-certs}
 }
 ```
