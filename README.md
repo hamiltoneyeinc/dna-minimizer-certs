@@ -3,7 +3,7 @@
 **Author:** Christopher Hamilton (Independent Researcher, ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615))  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
 **Zenodo DOI (`v1.2.0`):** [`10.5281/zenodo.25334737`](https://doi.org/10.5281/zenodo.25334737) (Concept DOI: [`10.5281/zenodo.24637267`](https://doi.org/10.5281/zenodo.24637267); previous `v1.1.0`: [`10.5281/zenodo.24755036`](https://doi.org/10.5281/zenodo.24755036))  
-**Preprint PDF (11 pages, v1.2.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `423164323300a20e86e7715415c79eeb26df1ea0578882192b06be20ff2460e3`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
+**Preprint PDF (11 pages, v1.2.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `13021a639eba33a1fdb0e034e0f55cfcf495f479229b29f77b3795a6e5f3cb61`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
 **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
 
 ## Abstract

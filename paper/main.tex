@@ -125,7 +125,7 @@ where $\charged(\rk)$ is the number of charged contexts. A scheme is \emph{forwa
 \end{equation}
 Here $\mu$ is the M\"obius function, and $L_\sigma(d)$ counts the primitive cyclic words of length $d$. The formula has a direct reading. Rotation splits the $\sigma^{w+k}$ contexts into cycles whose lengths $d$ divide $w+k$. Consecutive samples on a cycle are at most $w$ positions apart, so a cycle of length $d$ contains at least $\lceil d/w\rceil$ charged contexts. Summation over all cycles gives~\eqref{eq:bound}.
 
-Table~\ref{tab:cycles} lists the cycles for the five parameter pairs. An order meets the bound exactly when every cycle is tight, so the gap of an order is the total excess over all cycles. Short cycles never contribute to the gap. If $d \le w$, every window on the cycle sees all of its $k$-mers, all windows select the same one, and exactly one context is charged.
+Table~\ref{tab:cycles} lists the cycles for the five parameter pairs. An order meets the bound exactly when every cycle is tight, so the gap of an order is the total excess over all cycles. Short cycles never contribute to the gap in the five pairs treated here: each short cycle has length $d \le w$ with $d \in \{1, 3\} < k$, so the minimum $k$-mer on the cycle occurs once per primitive period, every window on the cycle sees all of its $k$-mers and selects that unique minimum, and exactly one context is charged.
 
 \section{Certified Orders}
 
@@ -227,7 +227,7 @@ The lift in Figure~\ref{fig:defect}(b) has the same 24 short cycles, all tight, 
 
 A standard route to a DNA order starts from a binary one. Write the letters as bit pairs, \texttt{A}${}=00$, \texttt{C}${}=01$, \texttt{G}${}=10$, \texttt{T}${}=11$. The low bits of a $k$-mer $x$ form a binary word $o(x)$, which separates $\{\texttt{A},\texttt{G}\}$ from $\{\texttt{C},\texttt{T}\}$, and the high bits form $e(x)$, which separates $\{\texttt{A},\texttt{C}\}$ from $\{\texttt{G},\texttt{T}\}$.
 
-\paragraph{GreedyMini baseline.} GreedyMini produces a priority list for a binary universal hitting set, a set of $k$-mers that meets every window \citep{golan2025}. The baseline orders DNA $k$-mers by the place of $o(x)$ in this list and breaks ties lexicographically by $e(x)$ and then $o(x)$. Our baselines use the pinned lists of \citet{minimizersrepo}, file \lean{lowest-density/binary/best-orders.csv}. The order of $k$-mers outside the list has no effect, because every window contains a listed one. The choice of bit plane has no effect either: an exchange of \texttt{C} and \texttt{G} swaps the planes and preserves the uniform distribution.
+\paragraph{GreedyMini baseline.} GreedyMini produces a priority list of binary $k$-mers \citep{golan2025}. The baseline orders DNA $k$-mers by the place of $o(x)$ in this list and breaks ties lexicographically by $e(x)$ and then $o(x)$. Our baselines use the pinned lists of \citet{minimizersrepo}, file \lean{lowest-density/binary/best-orders.csv}. These pinned lists are not universal hitting sets: across the five parameter pairs they miss 1, 2, 6, 4 and 5 binary windows, respectively (for instance, window \texttt{1001} at $(3,2)$). Reversing the order of unlisted DNA $k$-mers changes selected positions in those missed windows, yet leaves all five charged-context counts unchanged because every missed window is flanked by hit windows on both sides, so both adjacent transitions are charged regardless of which unlisted $k$-mer is chosen. The choice of bit plane has no effect either: an exchange of \texttt{C} and \texttt{G} swaps the planes and preserves the uniform distribution.
 
 \paragraph{Self-product lift.} A stronger lift uses one binary order $\pi$ on both planes:
 \begin{equation}
@@ -349,7 +349,7 @@ python3 paper/make_figures.py
 \begin{center}
 \footnotesize\texttt{57a369a010498cb6ab3ba0bce73ed015980a11a8c8c29f09d537db34e3e32313}.
 \end{center}
-That file is not bundled. The script \lean{baselines/reproduce_baselines.py} holds the five lists and rebuilds the lifted tables from them. The source file gives two lists each for $(5,2)$ and $(5,4)$, and the archive lifts the first of each pair. The second lists have 18 and 14 entries and were not lifted or counted, so the baseline is one documented choice and not the best possible GreedyMini lift.
+That file is not bundled. The script \lean{baselines/reproduce_baselines.py} holds the five lists and rebuilds the lifted tables from them. The source file gives two lists each for $(5,2)$ and $(5,4)$, and the archive lifts the first of each pair. The second lists have 18 and 14 entries and were not lifted or counted, so whether another listed order yields a better GreedyMini lift is unknown.
 
 \section{Related Work}
 
@@ -383,14 +383,15 @@ Topic & v1.1.0 text & Correction in v1.2.0 \\
 Lean package & absent from the manuscript, which kept the November 28 date & Table~\ref{tab:lean} lists all thirteen audited theorems \\
 Theorem names & the README ends the bijection names in \lean{_bijection} & the names end in \lean{_isBijection} \\
 Mode check & both verifiers reject the reversed forward scheme & both accept it as a forward scheme; \lean{verify_all.py} rejects it as a minimizer \\
-Method of $V_2$ & described as a count over all contexts & $V_2$ evaluates the walk identity~\eqref{eq:walks} \\
+Method of $V_2$ & abstract and caption describe context enumeration (body notes walk counting) & Section~6.1 states the walk identity~\eqref{eq:walks} consistently throughout \\
 Excess cycle & the README credits \lean{verify_all.py} with this check & that script has no such check; \lean{paper/make_figures.py} now performs it \\
 Prior result at $(4,3)$ & no archived solution & a solver log reaches 7,026 at its time limit; no solution file exists \\
 OptMini & attributed to \citet{shur2025} & the name belongs to separate software \citep{optminirepo} \\
 GreedyMini citation & journal data with a preprint DOI & the journal DOI is used \\
 Lift searches & cites \lean{lift_search2.cpp} & the program and its logs are not archived; the $8!$ enumeration is now repeated by the figure script \\
 Upstream lists & no mention of alternatives & two lists exist for $(5,2)$ and for $(5,4)$; only the first of each is lifted \\
-Archive DOI & the README labels the concept DOI as the v1.0.0 DOI & the concept DOI covers all versions \\
+Archive DOI & README labels v1.0.0 DOI 24637268; BibTeX/CFF cite concept DOI 24637267 as release DOI & v1.2.0 assigns version DOI 25334737 and distinguishes concept DOI 24637267 \\
+Lean license & v1.1.0 Zenodo description lists Lean~4 proofs under MIT; \texttt{LICENSE-DATA} lists CC-BY-4.0 & follows \texttt{LICENSE-DATA} (CC-BY-4.0) and notes the discrepancy in Availability \\
 \bottomrule
 \end{tabular}
 \caption{Corrections to the v1.1.0 manuscript and its documentation. None of them changes a certified count.}

@@ -238,7 +238,9 @@ def check_defect(rank: np.ndarray, flags: np.ndarray, cycle: int) -> list[int]:
         rows.append((context[:5], int(rank[value // 4 ** 4]), int(flags[value])))
     require(rows == PAPER_DEFECT, "table of the excess cycle")
     ranks = [row[1] for row in rows]
-    picks = {min(range(p, p + 4), key=lambda q: ranks[q % 9]) % 9 for p in range(9)}
+    ordered_picks = [min(range(p, p + 4), key=lambda q: ranks[q % 9]) % 9 for p in range(9)]
+    require(ordered_picks == [3, 3, 3, 6, 6, 6, 6, 1, 2], "ordered window selections in Table 4")
+    picks = set(ordered_picks)
     require(picks == {1, 2, 3, 6}, "sampled positions in the excess cycle")
     return sorted(picks)
 
