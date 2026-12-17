@@ -383,14 +383,14 @@ Topic & v1.1.0 text & Correction in v1.2.0 \\
 Lean package & absent from the manuscript, which kept the November 28 date & Table~\ref{tab:lean} lists all thirteen audited theorems \\
 Theorem names & the README ends the bijection names in \lean{_bijection} & the names end in \lean{_isBijection} \\
 Mode check & both verifiers reject the reversed forward scheme & both accept it as a forward scheme; \lean{verify_all.py} rejects it as a minimizer \\
-Method of $V_2$ & abstract and caption describe context enumeration (body notes walk counting) & Section~6.1 states the walk identity~\eqref{eq:walks} consistently throughout \\
+Method of $V_2$ & abstract calls both verifiers exhaustive; caption reports agreement over all contexts; body identifies walk counting & Section~6.1 states the walk identity~\eqref{eq:walks} consistently throughout \\
 Excess cycle & the README credits \lean{verify_all.py} with this check & that script has no such check; \lean{paper/make_figures.py} now performs it \\
 Prior result at $(4,3)$ & no archived solution & a solver log reaches 7,026 at its time limit; no solution file exists \\
 OptMini & attributed to \citet{shur2025} & the name belongs to separate software \citep{optminirepo} \\
 GreedyMini citation & journal data with a preprint DOI & the journal DOI is used \\
 Lift searches & cites \lean{lift_search2.cpp} & the program and its logs are not archived; the $8!$ enumeration is now repeated by the figure script \\
 Upstream lists & no mention of alternatives & two lists exist for $(5,2)$ and for $(5,4)$; only the first of each is lifted \\
-Archive DOI & README labels v1.0.0 DOI 24637268; BibTeX/CFF cite concept DOI 24637267 as release DOI & v1.2.0 assigns version DOI 25334737 and distinguishes concept DOI 24637267 \\
+Archive DOI & tag v1.1.0 cites v1.0.0 DOI 24637268; later commit \texttt{c60915b} switched README, BibTeX and CFF to concept DOI 24637267 & v1.2.0 assigns version DOI 25334737 and distinguishes concept DOI 24637267 \\
 Lean license & v1.1.0 Zenodo description lists Lean~4 proofs under MIT; \texttt{LICENSE-DATA} lists CC-BY-4.0 & follows \texttt{LICENSE-DATA} (CC-BY-4.0) and notes the discrepancy in Availability \\
 \bottomrule
 \end{tabular}
