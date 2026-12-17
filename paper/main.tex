@@ -1,100 +1,411 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
-\hypersetup{
-  pdftitle={DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound: Three Optimal and Two Near-Optimal Certificates},
-  pdfauthor={Christopher Hamilton}
-}
+\usepackage{xcolor}
 \usepackage{microtype}
-\emergencystretch=2em
-\sloppy
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancyhdr}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
 
-\title{DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound: Three Optimal and Two Near-Optimal Certificates}
-\author{Christopher Hamilton, O.D.\\
+\definecolor{linkblue}{HTML}{0071BC}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound: Three Optimal and Two Near-Optimal Certificates},
+  pdfauthor={Christopher Hamilton},
+  pdfsubject={Version 1.2.0, doi:10.5281/zenodo.25334737}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound}
+\fancyhead[R]{\small C. Hamilton, v1.2.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\emergencystretch=2em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\tabcolsep}{5pt}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\charged}{N_{\mathrm{charged}}}
+
+\title{DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound:\\
+Three Optimal and Two Near-Optimal Certificates}
+\author{Christopher Hamilton\\
 \small Independent Researcher\\
-\small \texttt{christopherhamiltonresearch@gmail.com}}
-\date{November 28, 2026}
+\small ORCID \href{https://orcid.org/0009-0007-5367-8615}{0009-0007-5367-8615}\\
+\small \href{mailto:christopherhamiltonresearch@gmail.com}{\texttt{christopherhamiltonresearch@gmail.com}}}
+\date{December 17, 2026 (v1.2.0; first released November 28, 2026)\\[2pt]
+\small \doi{10.5281/zenodo.25334737}}
 
 \begin{document}
 \maketitle
+\thispagestyle{fancy}
 
 \begin{abstract}
-Minimizers are sliding-window $k$-mer sampling schemes parameterized by alphabet size $\sigma$, $k$-mer length $k$, window size $w$, and a total linear order $\rho$ on $\Sigma^k$. Under uniform i.i.d.\ sequences and leftmost tie-breaking, Kille et al.\ (\emph{Bioinformatics} 2025) established a near-tight lower bound $C(\sigma, k, w)/\sigma^{w+k}$ covering all \emph{forward} sampling schemes, while Shur's exact dynamic-programming algorithm (\texttt{OptMini}, 2025) computes minimum-density DNA ($\sigma = 4$) minimizers up to $k = 2$ and practical tools such as \texttt{GreedyMini} extend binary ($\sigma = 2$) universal hitting set orders to DNA via bit-plane projection. Using native 4-alphabet local search paired with two independently authored clean-room exhaustive verifiers ($V_1$ and blind $V_2$), we construct and certify five explicit DNA minimizer orders for $k \equiv 1 \pmod w$: three orders matching the exact Kille forward-scheme lower bound with gap~0---$(4,3,2) = 616/1{,}024 = 77/128$, $(4,4,3) = 7{,}024/16{,}384 = 439/1{,}024$, and $(4,5,2) = 9{,}364/16{,}384 = 2{,}341/4{,}096$---proving optimality among all forward sampling schemes (and hence among all $(4^k)!$ linear-order minimizers) for these parameters, together with two near-optimal orders strictly outperforming pinned reproduced \texttt{GreedyMini} binary-to-DNA lifts: $(4,5,4) = 87{,}385/262{,}144$ (gap $+1$ above $87{,}384$, with $29{,}119$ of $29{,}120$ pure 9-cycles tight and a single excess 9-cycle \texttt{AAAGAGAAG}, improving the baseline $87{,}999$ by $614$ charged contexts) and $(4,6,5) = 1{,}143{,}921/4{,}194{,}304$ (gap $+17$ above $1{,}143{,}904$, improving $1{,}153{,}752$ by $9{,}831$ charged contexts). We credit Kille et al.'s earlier archived ILP \emph{forward-scheme} solutions for $(4,3,2)$ and $(4,5,2)$, verify that none of our five linear orders factorizes as a bit-plane product under any of the 24 DNA-to-bit-pair encodings, and report an empirical comparison against binary-to-DNA self-product lifts.
+A minimizer samples one $k$-mer from every window of $w$ consecutive $k$-mers, and its density sets the size of the resulting index. Kille et al.\ (2025) proved a lower bound on the density of every forward sampling scheme, a class that contains all minimizers. This paper gives five explicit orders on DNA $k$-mers with $k \equiv 1 \pmod w$ and certifies their exact charged-context counts by computer. Three orders meet the bound and are therefore optimal among all forward schemes: 616 of 1,024 contexts at $(k,w)=(3,2)$, 7,024 of 16,384 at $(4,3)$, and 9,364 of 16,384 at $(5,2)$. Two more orders come close: 87,385 of 262,144 contexts at $(5,4)$, one above the bound, and 1,143,921 of 4,194,304 at $(6,5)$, seventeen above it. At $(5,4)$ a single cycle of nine contexts carries the whole excess. All five orders use fewer charged contexts than DNA orders lifted from pinned GreedyMini binary orders, and none is a bit-plane product under any of the 24 encodings of nucleotides as bit pairs. Two separately written Python verifiers agree on every count. A Lean~4 package proves the three optimal counts and shows that all five rank tables are bijections. The two near-optimal counts rest on the Python verifiers alone. The results concern uniform random single-stranded sequences with leftmost tie-breaking.
 \end{abstract}
 
-\noindent\textbf{Scope and non-claims.} Exact optimality claims apply solely to single-strand, non-canonical uniform i.i.d.\ DNA sequences ($\sigma = 4$, strict bijections on $0\dots 4^k-1$) with leftmost tie-breaking over the listed $(4,k,w)$ triples among forward sampling schemes (and therefore linear-order minimizers); $(4,5,4)$ and $(4,6,5)$ are dual-verified upper-bound witnesses with optimality open. No empirical genomic-read benchmark or general-$w$ impossibility claim is made.
+\section{Introduction}
 
-\noindent\textbf{Distribution license.} Clean-room verifiers and scripts: MIT License. Certified witness JSON files and manuscript: CC-BY-4.0.
+A minimizer scheme slides a window over a sequence and keeps the smallest $k$-mer in each window under a fixed order \citep{schleimer2003,roberts2004}. Two sequences that share a long enough exact match then share a sampled $k$-mer, so an index over the samples can replace an index over all $k$-mers. The cost of the scheme is its density, the expected fraction of positions that are sampled. The window length $w$ fixes the guarantee, while the order on $k$-mers decides the density. The search for a good order is therefore a finite but very large optimization problem: there are $(4^k)!$ orders on DNA $k$-mers.
 
-\section{Definitions, Lower Bound, and Prior Work}
-Over alphabet $\Sigma = \{0,1,2,3\}$ ($\sigma = 4$, corresponding to \texttt{A,C,G,T}), each $k$-mer $s = (s_0,\dots,s_{k-1})$ is indexed big-endian as $y(s) = \sum_{i=0}^{k-1} s_i 4^{k-1-i} \in \{0,\dots,4^k-1\}$. A minimizer order is a bijection $\mathrm{rank}: \{0,\dots,4^k-1\} \to \{0,\dots,4^k-1\}$ selecting in each window $W \in \Sigma^{w+k-1}$ the leftmost position $f(W) \in \{0,\dots,w-1\}$ achieving $\min_{0 \le i < w} \mathrm{rank}(x_i)$. A context $C \in \Sigma^{w+k}$ (containing overlapping windows $W_0$ and $W_1$, equivalently evaluated over all $\sigma^{w+k}$ cyclic contexts in the de Bruijn graph) is \emph{charged} iff $f(W_0) \ne f(W_1) + 1$; the exact expected density on an infinite i.i.d.\ sequence is $N_{\mathrm{charged}}(\mathrm{rank}) / \sigma^{w+k}$.
+A lower bound tells when this search can stop. \citet{kille2025} proved a bound that holds for every forward sampling scheme, a class that contains all minimizers. Solver logs in their repository show that integer programs reach the bound on small DNA cases, but those solutions are general forward schemes and not necessarily orders. Software for orders works mainly on the binary alphabet and transfers the result to DNA \citep{golan2025}. This leaves a concrete question for small parameters: does an order on DNA $k$-mers meet the bound, and if so, which one?
 
-Kille et al.\ \cite{kille2025} proved that every forward sampling scheme (a strictly broader class than minimizers) incurs at least
-\begin{equation}
-  C(\sigma, k, w) = \sum_{d \mid (w+k)} L_\sigma(d)\left\lceil \frac{d}{w} \right\rceil,
-  \qquad L_\sigma(d) = \frac{1}{d}\sum_{e \mid d}\mu(e)\,\sigma^{d/e}
-\end{equation}
-charged contexts among all $\sigma^{w+k}$ contexts. Their companion repository (\texttt{treangenlab/}\allowbreak\texttt{sampling-scheme-analysis}) archives ILP \emph{forward-scheme} lookup tables attaining $77/128$ at $(4,3,2)$ and $2{,}341/4{,}096$ at $(4,5,2)$ (no archived solution appears for $(4,4,3)$). For pure linear-order minimizers, Shur's exact dynamic-programming solver \texttt{OptMini} \cite{shur2025} covers $(\sigma, k) \in \{(2,2),(2,3),(2,4),(2,5),(4,2)\}$ for all $w \ge 2$, stopping at DNA $k = 2$, while \texttt{GreedyMini} \cite{golan2025} optimizes binary ($\sigma = 2$) universal hitting set (UHS) prefix orders (\texttt{OrensteinLab/}\allowbreak\texttt{Minimizers}) and extends them to DNA by applying the binary UHS priority order to the odd bits ($o(x)$, purine/pyrimidine projection) and breaking ties lexicographically on the even bits ($e(x)$).
+This paper answers the question for three parameter pairs and comes within seventeen contexts for two more. The orders come from local search directly on the four-letter alphabet, and each is stored as an explicit rank table. The evidence has three layers:
+\begin{itemize}
+  \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+  \item \textbf{Witnesses.} Table~\ref{tab:orders} gives five rank tables, for $(k,w) = (3,2)$, $(4,3)$, $(5,2)$, $(5,4)$ and $(6,5)$, with exact counts. The first three have gap zero.
+  \item \textbf{Two Python verifiers.} One enumerates all contexts. The other counts walks in the de Bruijn graph and was written from the mathematical specification alone.
+  \item \textbf{A Lean 4 package.} Thirteen audited theorems cover the definition, the forward property, the bound values, the five bijections and the three optimal counts.
+\end{itemize}
 
-\section{Certified DNA Minimizer Orders}
-Table~\ref{tab:dna} summarizes all five native DNA ($\sigma = 4$) minimizer orders alongside the exact Kille forward-scheme lower bound $C(4,k,w)$ and our pinned reproduced \texttt{OrensteinLab/Minimizers} baselines (commit \texttt{7b9430fce07a1fcf6b0fe023e9c7c135d6a5bf46}, \texttt{lowest-density/binary/best-orders.csv}, SHA-256 \texttt{57a369a0...32313}, extended via \texttt{GreedyMini}'s documented odd-bit UHS + even-bit lexicographic rule; full reconstruction script in \texttt{baselines/reproduce\_baselines.py}).
+\paragraph{Scope.} All claims concern single-strand, non-canonical minimizers on uniform i.i.d.\ DNA sequences with leftmost tie-breaking. Exact optimality is claimed only for $(3,2)$, $(4,3)$ and $(5,2)$. The orders at $(5,4)$ and $(6,5)$ are upper bounds, and the optimum there remains open. No benchmark on genomic reads was run, and no statement about general $w$ is made.
 
-\begin{table}[htbp]
+\section{Preliminaries}
+
+\begin{table}[!t]
 \centering
-\caption{Dual-verified exact charged-context counts ($V_1 = \text{blind } V_2$ over all $4^{k+w}$ cyclic contexts) for five native DNA ($\sigma = 4$) minimizer orders vs.\ the Kille et al.\ \cite{kille2025} forward-scheme lower bound $C(4,k,w)$ and pinned reproduced \texttt{GreedyMini} baselines \cite{golan2025}.}
-\label{tab:dna}
-\footnotesize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rrrrrrrl@{}}
+\small
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-$(k,w)$ & Total $4^{k+w}$ & Kille LB & GreedyMini Base & \textbf{Ours} & Gap & $\Delta$ Base & Exact Density / Status \\
+$(k,w)$ & $w+k$ & Short cycles & Cycles of length $w+k$ & $C(4,k,w)$ \\
 \midrule
-$(3,2)$ & 1,024 & 616 & 624 & \textbf{616} & \textbf{0} & $-8$ & $77/128 = 0.6015625$ (Optimal$^\dagger$) \\
-$(4,3)$ & 16,384 & 7,024 & 7,162 & \textbf{7,024} & \textbf{0} & $-138$ & $439/1{,}024 = 0.4287109$ (Optimal) \\
-$(5,2)$ & 16,384 & 9,364 & 9,408 & \textbf{9,364} & \textbf{0} & $-44$ & $2{,}341/4{,}096 = 0.5715332$ (Optimal$^\dagger$) \\
-$(5,4)$ & 262,144 & 87,384 & 87,999 & \textbf{87,385} & \textbf{$+1$} & $-614$ & $0.3333473$ (Upper bound, open; $29{,}119/29{,}120$ 9-cycles tight) \\
-$(6,5)$ & 4,194,304 & 1,143,904 & 1,153,752 & \textbf{1,143,921} & \textbf{$+17$} & $-9{,}831$ & $0.2727320$ (Upper bound, open; improves baseline) \\
-\bottomrule
-\end{tabular}%
-}
-
-\smallskip
-\raggedright\scriptsize $^\dagger$Kille et al.\ \cite{kille2025} previously archived ILP \emph{forward-scheme} lookup tables attaining $77/128$ for $(4,3,2)$ and $2{,}341/4{,}096$ for $(4,5,2)$; our witnesses are pure linear-order minimizers.
-\end{table}
-
-\paragraph{Single-defect structure of $(4,5,4) = 87{,}385$.} Because $k + w = 9$, the $4^9 = 262{,}144$ cyclic contexts partition into $4$ homopolymer 1-cycles (bound $1$ each), $20$ pure 3-cycles (bound $1$ each), and $(4^9 - 4^3)/9 = 29{,}120$ pure 9-cycles, each pure 9-cycle requiring at least $\lceil 9/4 \rceil = 3$ charged contexts. In our certified witness \texttt{dna\_4\_5\_4\_best87385.json}, every 1-cycle, every 3-cycle, and $29{,}119$ of $29{,}120$ pure 9-cycles attain their exact lower bound; the sole excess cycle (4 charged contexts instead of 3) is the 9-cycle of \texttt{AAAGAGAAG} (Table~\ref{tab:cycle}).
-
-\begin{table}[htbp]
-\centering
-\caption{The sole excess 9-cycle (\texttt{AAAGAGAAG}, 4 charged contexts vs.\ pure 9-cycle lower bound $\lceil 9/4\rceil = 3$) in our certified $(4,5,4) = 87{,}385$ DNA minimizer order.}
-\label{tab:cycle}
-\footnotesize
-\begin{tabular}{@{}rllrr|rllrr@{}}
-\toprule
-Pos & Context (9-mer) & Left 5-mer & Rank & Chg & Pos & Context (9-mer) & Left 5-mer & Rank & Chg \\
-\midrule
-0 & \texttt{AAAGAGAAG} & \texttt{AAAGA} & 861 & 0 & 5 & \texttt{GAAGAAAGA} & \texttt{GAAGA} & 246 & 0 \\
-1 & \texttt{AAGAGAAGA} & \texttt{AAGAG} & 160 & 0 & 6 & \texttt{AAGAAAGAG} & \texttt{AAGAA} & 12 & \textbf{1} \\
-2 & \texttt{AGAGAAGAA} & \texttt{AGAGA} & 153 & \textbf{1} & 7 & \texttt{AGAAAGAGA} & \texttt{AGAAA} & 624 & \textbf{1} \\
-3 & \texttt{GAGAAGAAA} & \texttt{GAGAA} & 85 & 0 & 8 & \texttt{GAAAGAGAA} & \texttt{GAAAG} & 524 & \textbf{1} \\
-4 & \texttt{AGAAGAAAG} & \texttt{AGAAG} & 740 & 0 & & & & & \\
+$(3,2)$ & 5  & $4 \times 1$              & $204 \times 3$     & 616 \\
+$(4,3)$ & 7  & $4 \times 1$              & $2{,}340 \times 3$ & 7,024 \\
+$(5,2)$ & 7  & $4 \times 1$              & $2{,}340 \times 4$ & 9,364 \\
+$(5,4)$ & 9  & $4 \times 1 + 20 \times 1$ & $29{,}120 \times 3$ & 87,384 \\
+$(6,5)$ & 11 & $4 \times 1$              & $381{,}300 \times 3$ & 1,143,904 \\
 \bottomrule
 \end{tabular}
+\caption{The lower bound as a sum over cycles. Each entry is the number of cycles times the smallest possible number of charged contexts per cycle. The four shortest cycles are the homopolymers; the twenty extra cycles at $(5,4)$ have length three. Nearly all of the bound comes from cycles of full length.}
+\label{tab:cycles}
 \end{table}
 
-\section{Non-Product Structure and Verification}
-\paragraph{Bit-plane product factorization and lift analysis.} Distinct from \texttt{GreedyMini}'s odd-bit UHS + even-bit lexicographic extension (used to reproduce the five baselines in Table~\ref{tab:dna}), a full binary-to-DNA self-product lift defines $\mathrm{rank}(x) = 2^k \pi(\phi(x)) + \pi(\psi(x))$ from a single binary order $\pi$ on $\{0,1\}^k$. Exhaustive enumeration over all $8! = 40{,}320$ binary $(2,3,2)$ orders establishes that $1{,}872$ of $3{,}668$ exact binary orders (binary density $20/32$) lift to an exact DNA $(4,3,2) = 616$ order, and $10/10$ tested exact $(2,5,2)$ orders lift to $(4,5,2) = 9{,}364$. For $w \ge 3$, bounded simulated-annealing search over self-product lifts (\texttt{lift\_search2.cpp}) reached minimum gaps of $+2$ on $(4,4,3)$ ($7{,}026$, already below \texttt{GreedyMini}'s binary-UHS baseline $7{,}162$), $+66$ on $(4,5,4)$ ($87{,}450$), and $+848$ on $(4,6,5)$ ($1{,}144{,}752$)---empirical evidence (not an exhaustive impossibility proof) favoring native 4-alphabet optimization. Directly testing all $4! = 24$ bijections $\Sigma \to \{0,1\}^2$ confirms that none of our five certified DNA rank arrays factorizes as a bit-plane product.
+\subsection{Orders and Density}
 
-\paragraph{Independent dual verification.} Two independent Python verifiers---\texttt{verifier\_v1.py} (direct cyclic-context enumeration, Codex) and blind \texttt{verifier\_v2.py} (de Bruijn $L_j(y)R_{w-j}(y)$ walk-counting identity authored solely from the mathematical specification by Claude Opus 5.5)---pass built-in arithmetic controls (\texttt{rank[y]=(5y+3) mod 4\^{}k} yielding 706 on $(4,3,2)$ and 8,673 on $(4,4,3)$), reject tampered permutations, strictly enforce \texttt{mode == "minimizer"} (rejecting the non-minimizer forward scheme $f'(s) = 1 - f(\mathrm{reverse}(s))$ scoring 616 on $(4,3,2)$), independently recompute $C(4,k,w)$, and match on all five certified witnesses and all five pinned \texttt{GreedyMini} baselines.
+Let $\Sigma = \{0,1,2,3\}$ stand for \texttt{A}, \texttt{C}, \texttt{G}, \texttt{T}, so $\sigma = 4$. A $k$-mer $s = (s_0,\dots,s_{k-1})$ has the index
+\begin{equation}
+  y(s) = \sum_{i=0}^{k-1} s_i\, 4^{\,k-1-i} \in \{0,\dots,4^k-1\}.
+  \label{eq:index}
+\end{equation}
+A minimizer order is a bijection $\rk\colon \{0,\dots,4^k-1\} \to \{0,\dots,4^k-1\}$. A window $W \in \Sigma^{w+k-1}$ contains $w$ consecutive $k$-mers $x_0,\dots,x_{w-1}$, and the scheme selects the leftmost position $f(W) \in \{0,\dots,w-1\}$ at which $\rk(x_i)$ is smallest. The leftmost rule matters only when the same $k$-mer occurs twice in a window, because ranks are distinct.
+
+A context $C \in \Sigma^{w+k}$ contains two overlapping windows: $W_0$, its first $w+k-1$ letters, and $W_1$, its last $w+k-1$ letters. The context is \emph{charged} if and only if $f(W_0) \neq f(W_1)+1$, which means that the second window selects a new position. On an infinite uniform i.i.d.\ sequence the density is exactly
+\begin{equation}
+  \frac{\charged(\rk)}{\sigma^{w+k}},
+  \label{eq:density}
+\end{equation}
+where $\charged(\rk)$ is the number of charged contexts. A scheme is \emph{forward} if the selected position never moves backward, that is, $f(W_0) \le f(W_1)+1$ for every context. Every minimizer is forward; the Lean package proves this for all $k$, all rank tables and all $w \ge 2$.
+
+\subsection{Cycle Lower Bound}
+
+\citet{kille2025} bound the density of every forward scheme from below. For $k \equiv 1 \pmod w$ the bound is $C(\sigma,k,w)/\sigma^{w+k}$ with
+\begin{equation}
+  C(\sigma,k,w) = \sum_{d \mid (w+k)} L_\sigma(d)\left\lceil \frac{d}{w} \right\rceil,
+  \qquad
+  L_\sigma(d) = \frac{1}{d}\sum_{e \mid d}\mu(e)\,\sigma^{d/e}.
+  \label{eq:bound}
+\end{equation}
+Here $\mu$ is the M\"obius function, and $L_\sigma(d)$ counts the primitive cyclic words of length $d$. The formula has a direct reading. Rotation splits the $\sigma^{w+k}$ contexts into cycles whose lengths $d$ divide $w+k$. Consecutive samples on a cycle are at most $w$ positions apart, so a cycle of length $d$ contains at least $\lceil d/w\rceil$ charged contexts. Summation over all cycles gives~\eqref{eq:bound}.
+
+Table~\ref{tab:cycles} lists the cycles for the five parameter pairs. An order meets the bound exactly when every cycle is tight, so the gap of an order is the total excess over all cycles. Short cycles never contribute to the gap. If $d \le w$, every window on the cycle sees all of its $k$-mers, all windows select the same one, and exactly one context is charged.
+
+\section{Certified Orders}
+
+\subsection{Counts and Gaps}
+
+Table~\ref{tab:orders} reports the five native DNA orders. Each count is exact and covers all $4^{w+k}$ contexts. The orders at $(3,2)$, $(4,3)$ and $(5,2)$ meet the bound, so no forward scheme, and in particular none of the $(4^k)!$ orders, has a lower density. At $(5,4)$ the gap is one context, and at $(6,5)$ it is seventeen.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrrll@{}}
+\toprule
+$(k,w)$ & Contexts & Bound & Baseline & Ours & Gap & Change & Density & Status \\
+\midrule
+$(3,2)$ & 1,024     & 616       & 624       & \textbf{616}       & 0     & $-8$       & $77/128 = 0.6015625$         & optimal \\
+$(4,3)$ & 16,384    & 7,024     & 7,162     & \textbf{7,024}     & 0     & $-138$     & $439/1{,}024 = 0.4287109$    & optimal \\
+$(5,2)$ & 16,384    & 9,364     & 9,408     & \textbf{9,364}     & 0     & $-44$      & $2{,}341/4{,}096 = 0.5715332$ & optimal \\
+$(5,4)$ & 262,144   & 87,384    & 87,999    & \textbf{87,385}    & $+1$  & $-614$     & $0.3333473$                  & open \\
+$(6,5)$ & 4,194,304 & 1,143,904 & 1,153,752 & \textbf{1,143,921} & $+17$ & $-9{,}831$ & $0.2727320$                  & open \\
+\bottomrule
+\end{tabular}
+\caption{Charged contexts of the five native DNA orders. The bound is $C(4,k,w)$ from Equation~\eqref{eq:bound}. The baseline is a DNA lift of a pinned GreedyMini binary order (Section~\ref{sec:lifts}). Gap is measured from the bound and change from the baseline. Three orders are optimal among all forward schemes; for the other two the optimum is open.}
+\label{tab:orders}
+\end{table}
+
+The baselines sit between 0.47\% and 1.96\% above the bound: 8, 138, 44, 615 and 9,848 contexts in the order of the table. Figure~\ref{fig:gaps} places these gaps beside ours. The two nonzero gaps of the native orders are 0.00114\% of the bound at $(5,4)$ and 0.00149\% at $(6,5)$. The absolute improvement in density is small, at most about 0.0084 at $(4,3)$, because the baselines are already good. The main value of the new orders is that they locate the optimum, or nearly so.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bound_gaps.pdf}
+\caption{Distance from the lower bound for three kinds of DNA order. (a)~Excess charged contexts on a logarithmic axis that also shows zero. Hollow markers are the best self-product lifts found (Section~\ref{sec:lifts}); for $w \ge 3$ they come from search records without archived order files. (b)~The same excess as a percentage of the bound, with the baseline values printed. The native orders stay within 0.0015\% of the bound in all five cases.}
+\label{fig:gaps}
+\end{figure}
+
+\subsection{Prior Archived Solutions}
+
+Two of the three optimal values were reached before by general forward schemes. The repository of \citet{kille2025} archives integer-programming logs for DNA \citep{samplingrepo}, summarized in Table~\ref{tab:prior}. The solver proves 616 at $(3,2)$ and 9,364 at $(5,2)$. Credit for these two density values belongs to that work; the contribution here is that a linear order also attains them. At $(4,3)$ the logged run stops at its time limit with a forward scheme of 7,026 charged contexts and a lower bound of 7,024. The order in Table~\ref{tab:orders} closes that interval at 7,024.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrL{2.75in}@{}}
+\toprule
+$(k,w)$ & Best logged & This paper & State of the archived solver log \\
+\midrule
+$(3,2)$ & 616     & 616       & solved to optimality in 0.19 s \\
+$(4,3)$ & 7,026   & 7,024     & time limit after 44,332 s; bound 7,024 \\
+$(5,2)$ & 9,364   & 9,364     & solved to optimality in 5.29 s \\
+$(5,4)$ & 118,383 & 87,385    & log ends near 44,397 s; bound 87,384 \\
+$(6,5)$ & none    & 1,143,921 & log ends after the model header \\
+\bottomrule
+\end{tabular}
+\caption{Archived forward-scheme integer programs (Gurobi 10.0.3, commit \texttt{0552731d}) beside the orders of this paper. The programs search all forward schemes, a larger class than orders, so run time and incumbent quality are not a comparison of methods. No solution file accompanies the $(4,3)$ log.}
+\label{tab:prior}
+\end{table}
+
+\section{Single Excess Cycle}
+\label{sec:defect}
+
+The order at $(5,4)$ misses the bound on exactly one cycle. The $4^9 = 262{,}144$ contexts split into 4 homopolymer cycles, 20 cycles of length three, and $(4^9-4^3)/9 = 29{,}120$ cycles of length nine. Every cycle of length one or three is tight, as for any order. Among the nine-cycles, 29,119 have exactly $\lceil 9/4\rceil = 3$ charged contexts. The remaining one, the cycle of \texttt{AAAGAGAAG}, has four. Table~\ref{tab:defect} lists its contexts.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}rllrrr@{}}
+\toprule
+Position & Context & Left 5-mer & Rank & Window selects & Charged \\
+\midrule
+0 & \texttt{AAAGAGAAG} & \texttt{AAAGA} & 861 & 3 & 0 \\
+1 & \texttt{AAGAGAAGA} & \texttt{AAGAG} & 160 & 3 & 0 \\
+2 & \texttt{AGAGAAGAA} & \texttt{AGAGA} & 153 & 3 & \textbf{1} \\
+3 & \texttt{GAGAAGAAA} & \texttt{GAGAA} & 85  & 6 & 0 \\
+4 & \texttt{AGAAGAAAG} & \texttt{AGAAG} & 740 & 6 & 0 \\
+5 & \texttt{GAAGAAAGA} & \texttt{GAAGA} & 246 & 6 & 0 \\
+6 & \texttt{AAGAAAGAG} & \texttt{AAGAA} & 12  & 6 & \textbf{1} \\
+7 & \texttt{AGAAAGAGA} & \texttt{AGAAA} & 624 & 1 & \textbf{1} \\
+8 & \texttt{GAAAGAGAA} & \texttt{GAAAG} & 524 & 2 & \textbf{1} \\
+\bottomrule
+\end{tabular}
+\caption{The only excess cycle of the $(5,4)$ order. The window that starts at each position covers four 5-mers and selects the one at the listed position, counted around the cycle. A context is charged when the next row (cyclically) selects a different position. Four distinct positions are selected, one more than the minimum.}
+\label{tab:defect}
+\end{table}
+
+The table shows why the cycle costs four samples. The selected positions are 1, 2, 3 and 6, with cyclic steps of 1, 1, 3 and 4. A tight nine-cycle has three steps of at most four, so it cannot contain two steps of length one. Here the ranks fall from 160 to 153 to 85 across positions 1 to 3, and each of these 5-mers is the smallest in some window. Figure~\ref{fig:defect}(a) shows this descent. To repair the cycle, an order must change the relative ranks of 5-mers that also occur in other cycles, and those cycles are all tight now. Whether some other order is tight on all 29,120 nine-cycles is open.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_excess_cycle.pdf}
+\caption{Cycle structure at $(5,4)$. (a)~Ranks around the excess cycle. Filled markers are sampled 5-mers, and shaded rows are charged contexts. The ranks fall across positions 1 to 3, and all three 5-mers are sampled. (b)~Number of nine-cycles by charged contexts, on a logarithmic axis, for the native order and for the GreedyMini lift. Three is the minimum. The native order has one cycle above it; the lift spreads its 615 excess contexts over many.}
+\label{fig:defect}
+\end{figure}
+
+The lift in Figure~\ref{fig:defect}(b) has the same 24 short cycles, all tight, so its 615 excess contexts all lie in nine-cycles. At $(6,5)$ the corresponding statement is weaker. The gap of seventeen implies that at most 17 of the 381,300 cycles of length eleven exceed their bound, and all other cycles are tight.
+
+\section{Bit-Plane Products}
+\label{sec:lifts}
+
+\subsection{Baseline and Product Lifts}
+
+A standard route to a DNA order starts from a binary one. Write the letters as bit pairs, \texttt{A}${}=00$, \texttt{C}${}=01$, \texttt{G}${}=10$, \texttt{T}${}=11$. The low bits of a $k$-mer $x$ form a binary word $o(x)$, which separates $\{\texttt{A},\texttt{G}\}$ from $\{\texttt{C},\texttt{T}\}$, and the high bits form $e(x)$, which separates $\{\texttt{A},\texttt{C}\}$ from $\{\texttt{G},\texttt{T}\}$.
+
+\paragraph{GreedyMini baseline.} GreedyMini produces a priority list for a binary universal hitting set, a set of $k$-mers that meets every window \citep{golan2025}. The baseline orders DNA $k$-mers by the place of $o(x)$ in this list and breaks ties lexicographically by $e(x)$ and then $o(x)$. Our baselines use the pinned lists of \citet{minimizersrepo}, file \lean{lowest-density/binary/best-orders.csv}. The order of $k$-mers outside the list has no effect, because every window contains a listed one. The choice of bit plane has no effect either: an exchange of \texttt{C} and \texttt{G} swaps the planes and preserves the uniform distribution.
+
+\paragraph{Self-product lift.} A stronger lift uses one binary order $\pi$ on both planes:
+\begin{equation}
+  \rk(x) = 2^k\,\pi(\phi(x)) + \pi(\psi(x)),
+  \label{eq:lift}
+\end{equation}
+where $\phi(x)$ and $\psi(x)$ are the two bit planes. Table~\ref{tab:lifts} compares both lifts with the native orders. For $w = 2$ the lift is strong. Among all $8! = 40{,}320$ binary orders at $(3,2)$, 3,668 have the optimal binary density $20/32$, and 1,872 of these lift to an optimal DNA order with 616 charged contexts. At $(5,2)$, all ten tested optimal binary orders lift to 9,364.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrL{1.75in}@{}}
+\toprule
+$(k,w)$ & List size & GreedyMini & Self-product & Lift gap & Native gap & Source of the self-product value \\
+\midrule
+$(3,2)$ & 5 of 8   & 624       & 616       & 0      & 0     & all $8!$ binary orders \\
+$(4,3)$ & 8 of 16  & 7,162     & 7,026     & $+2$   & 0     & simulated annealing \\
+$(5,2)$ & 16 of 32 & 9,408     & 9,364     & 0      & 0     & 10 of 10 tested binary orders \\
+$(5,4)$ & 13 of 32 & 87,999    & 87,450    & $+66$  & $+1$  & simulated annealing \\
+$(6,5)$ & 29 of 64 & 1,153,752 & 1,144,752 & $+848$ & $+17$ & simulated annealing \\
+\bottomrule
+\end{tabular}
+\caption{Charged contexts of DNA orders lifted from binary orders. List size is the number of $k$-mers in the pinned GreedyMini list. The self-product lift beats the GreedyMini lift in every row, but for $w \ge 3$ the search found no self-product lift that meets the bound. The annealing results are empirical and do not prove that such a lift is impossible.}
+\label{tab:lifts}
+\end{table}
+
+\paragraph{Negative result.} An early conjecture in this project held that self-product lifts also attain the bound for $w \ge 3$. The search did not confirm it: the smallest gaps found were $+2$, $+66$ and $+848$. This is evidence in favor of search on the four-letter alphabet, not an impossibility proof. The archive does not contain the annealing program, its logs or the lifted orders, and it does not record which ten binary orders were tested at $(5,2)$. These values are therefore reported but cannot be rechecked from the archive. The $8!$ enumeration can be: \lean{paper/make_figures.py} repeats it and stops if either count differs.
+
+\subsection{Non-Product Test}
+
+None of the five native orders is a product of two binary orders. Suppose that $\rk(x) = 2^k\pi_1(\phi(x)) + \pi_2(\psi(x))$ for binary orders $\pi_1$ and $\pi_2$ and some encoding of the letters as bit pairs. Then $\lfloor \rk(x)/2^k \rfloor$ depends on $\phi(x)$ alone. The script \lean{verifiers/check_non_product.py} tests this necessary condition for all $4! = 24$ encodings, and every witness fails it under every encoding. The native orders are thus outside the whole product family, including products with $\pi_1 \neq \pi_2$.
+
+\section{Verification}
+
+\subsection{Two Python Verifiers}
+
+The two verifiers share no code and use different methods. Verifier $V_1$ (\lean{verifiers/verifier_v1.py}) follows the definition: it computes $f$ on every window and tests each of the $4^{w+k}$ contexts. Verifier $V_2$ (\lean{verifiers/verifier_v2.py}) was written blind, from the mathematical specification only. It counts the contexts that are not charged. In such a context both windows select the same $k$-mer $y$, at some position $j$ with $1 \le j \le w-1$. This gives
+\begin{equation}
+  \charged(\rk) = \sigma^{w+k} - \sum_{y}\sum_{j=1}^{w-1} L_j(y)\,R_{w-j}(y),
+  \label{eq:walks}
+\end{equation}
+where $L_j(y)$ counts the walks of length $j$ in the de Bruijn graph that end at $y$ and whose earlier $k$-mers all rank above $y$. Likewise, $R_t(y)$ counts the walks of length $t$ that start at $y$ and whose later $k$-mers all rank at or above $y$. The strict and weak inequalities encode the leftmost rule.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}L{2.6in}L{3.55in}@{}}
+\toprule
+Check & Expected outcome \\
+\midrule
+Five witnesses & $V_1$ and $V_2$ both return the counts in Table~\ref{tab:orders} \\
+Five baselines & $V_1$ and $V_2$ both return the baseline counts; the rebuilt tables match bit for bit \\
+$\rk[y] = (5y+3) \bmod 4^k$ at $(3,2)$ & 706 charged contexts \\
+$\rk[y] = (5y+3) \bmod 4^k$ at $(4,3)$ & 8,673 charged contexts \\
+Altered table that is not a bijection & rejected by both verifiers \\
+Reversed forward scheme at $(3,2)$ & 616 charged contexts, but rejected as a minimizer \\
+24 letter encodings & no witness is a bit-plane product \\
+\bottomrule
+\end{tabular}
+\caption{Checks in the verification suite. The linear rank tables are arithmetic controls. The reversed scheme shows that a count of 616 alone does not identify a minimizer.}
+\label{tab:controls}
+\end{table}
+
+Table~\ref{tab:controls} lists the checks. The reversed scheme takes an optimal order with selection $f$ and defines $f'(s) = 1 - f(\mathrm{reverse}(s))$. It is a forward scheme with 616 charged contexts, yet it selects position 1 in the window \texttt{AAAA}, which a leftmost rule never does. Both verifiers accept it as a valid forward scheme and report the mode \texttt{forward}. The driver \lean{verify_all.py} requires the mode \texttt{minimizer} and therefore rejects it.
+
+\subsection{Lean 4 Package}
+
+The directory \lean{lean/} holds a package for Lean~4.33.1 \citep{demoura2021lean4} that does not use Mathlib, \texttt{sorry} or \lean{native_decide}. It defines the selection rule, the charged count and the bound formula, and it stores each rank table as a balanced binary tree for fast kernel evaluation. Table~\ref{tab:lean} lists the thirteen theorems in the axiom audit. Twelve of them depend only on \texttt{propext} and \texttt{Quot.sound}; the theorem on the bound values uses no axioms.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{2.35in}rL{2.35in}l@{}}
+\toprule
+Theorem & Line & Statement & Axioms \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{File} \texttt{lean/DnaMinimizerCerts/Defs.lean}} \\
+\lean{windowPick_spec} & 95 & selection is the leftmost minimum, $w \ge 1$ & standard \\
+\lean{minimizer_is_forward} & 162 & every order is forward, all $k$, $w \ge 2$ & standard \\
+\lean{kille_values_dna} & 373 & the five values $C(4,k,w)$ & none \\
+\lean{isBijection_of_MSB} & 727 & tree-based bijection test is sound & standard \\
+\lean{chargedChunkMSB_eq_chargedCount} & 868 & tree-based count equals the definition & standard \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{File} \texttt{lean/DnaMinimizerCerts/Witnesses.lean}} \\
+\lean{dna_4_3_2_isBijection} & 42 & rank table is a bijection & standard \\
+\lean{dna_4_3_2_exact_kille} & 54 & count is 616 and equals the bound & standard \\
+\lean{dna_4_4_3_isBijection} & 71 & rank table is a bijection & standard \\
+\lean{dna_4_4_3_exact_kille} & 87 & count is 7,024 and equals the bound & standard \\
+\lean{dna_4_5_2_isBijection} & 104 & rank table is a bijection & standard \\
+\lean{dna_4_5_2_exact_kille} & 120 & count is 9,364 and equals the bound & standard \\
+\lean{dna_4_5_4_isBijection} & 137 & rank table is a bijection & standard \\
+\lean{dna_4_6_5_isBijection} & 159 & rank table is a bijection & standard \\
+\bottomrule
+\end{tabular}
+\caption{The thirteen audited Lean theorems. The word \emph{standard} means exactly the two axioms \texttt{propext} and \texttt{Quot.sound}. The counts 87,385 and 1,143,921 have no Lean theorem.}
+\label{tab:lean}
+\end{table}
+
+Three limits apply. First, Lean evaluates the formula~\eqref{eq:bound} but does not prove that it bounds all forward schemes; optimality combines the Lean counts with the published theorem of \citet{kille2025}. Second, for $(5,4)$ and $(6,5)$ Lean proves only that the tables are bijections, so their counts rest on $V_1$ and $V_2$. Third, the witness theorems use two later bridge lemmas, \lean{isBijection_of_pow2} (line 945) and \lean{chargedPow2_of_picksTree} (line 1033), rather than the two general tree lemmas in Table~\ref{tab:lean}. The axiom report of a theorem includes everything that it uses, so the audit covers these bridges.
+
+\section{Reproducibility}
+
+The following commands run from the repository root. The first line checks file integrity, the next two rebuild the baselines and run every check in Table~\ref{tab:controls}, and the fourth checks the Lean package.
+
+\begin{small}
+\begin{verbatim}
+sha256sum -c --strict SHA256SUMS
+python3 baselines/reproduce_baselines.py
+python3 verify_all.py
+(cd lean && lake build && lake env lean AxiomAudit.lean)
+python3 paper/make_figures.py
+(cd paper && SOURCE_DATE_EPOCH=1797465600 make)
+\end{verbatim}
+\end{small}
+
+\noindent The figure script needs NumPy and Matplotlib. Before it draws, it recounts all ten orders, recomputes the bound and the cycle counts, compares the five Lean rank tables with the JSON files, and tests every entry of Table~\ref{tab:defect} that comes from the witness. It stops on any disagreement. It is a consistency check on this paper and not a third independent verifier.
+
+\paragraph{Baseline provenance.} The binary lists come from \citet{minimizersrepo} at commit \texttt{7b9430fc}. The source file has 14,275,872 bytes and the SHA-256 digest
+\begin{center}
+\footnotesize\texttt{57a369a010498cb6ab3ba0bce73ed015980a11a8c8c29f09d537db34e3e32313}.
+\end{center}
+That file is not bundled. The script \lean{baselines/reproduce_baselines.py} holds the five lists and rebuilds the lifted tables from them. The source file gives two lists each for $(5,2)$ and $(5,4)$, and the archive lifts the first of each pair. The second lists have 18 and 14 entries and were not lifted or counted, so the baseline is one documented choice and not the best possible GreedyMini lift.
+
+\section{Related Work}
+
+\paragraph{Minimizers and lower bounds.} Window-based sampling was introduced for document fingerprints by \citet{schleimer2003} and for biological sequences by \citet{roberts2004}. \citet{marcais2018} studied asymptotically optimal schemes, and \citet{zheng2020} improved the design and analysis of practical ones. The bound of \citet{kille2025} covers all forward schemes and is nearly tight, and their integer programs show that forward schemes attain it in several small cases. This paper adds linear orders that attain it for three DNA parameter pairs.
+
+\paragraph{Construction of good orders.} \citet{golan2025} build low-density binary orders by greedy search and transfer them to DNA; these orders supply the baseline here. \citet{shur2025} gives an exact method for minimizers of minimum density and covers $(\sigma,k) \in \{(2,2),(2,3),(2,4),(2,5),(4,2)\}$ for all $w \ge 2$, so its DNA results stop at $k=2$. The separate OptMini software computes minimum-density binary orders \citep{optminirepo}. The orders in this paper concern DNA with $k$ from 3 to 6, but only for five selected pairs, whereas the results of \citet{shur2025} cover all $w$ for each $k$ treated.
+
+\section{Conclusion and Discussion}
+
+Linear orders on DNA $k$-mers can meet the forward-scheme lower bound. Explicit tables do so at $(3,2)$, $(4,3)$ and $(5,2)$, and the general class of forward schemes offers no advantage over minimizers there. At $(5,4)$ and $(6,5)$ the tables come within 1 and 17 contexts. In every case they improve on the pinned binary lift, and none has bit-plane product structure.
+
+The main open question is whether the two remaining gaps can be closed. At $(5,4)$ the question is sharp: either an order exists that is tight on all 29,120 nine-cycles, or 87,385 is the minimum for orders. A proof of the second case needs an argument specific to orders, since the cycle bound cannot exceed 87,384. A formal proof of the two larger counts and of the bound theorem itself would remove the remaining trust in Python code and in a proof on paper.
+
+The practical reach is limited. The parameters are small, the model is uniform and single-stranded, and real genomes are neither uniform nor independent. Canonical minimizers, which treat a $k$-mer and its reverse complement as one, are not covered. The tables serve best as exact reference points for search heuristics and as test cases for theory.
+
+\section*{Version History}
+
+\begin{itemize}
+  \item \textbf{v1.2.0} (December 17, 2026), \doi{10.5281/zenodo.25334737}. Full rewrite with two figures, a description of the Lean package and the corrections in Table~\ref{tab:corrections}. The five orders and all certified counts are unchanged.
+  \item \textbf{v1.1.0} (November 30, 2026), \doi{10.5281/zenodo.24755036}. Added the Lean~4 package.
+  \item \textbf{v1.0.0} (November 28, 2026). First release.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}L{1.28in}L{2.22in}L{2.65in}@{}}
+\toprule
+Topic & v1.1.0 text & Correction in v1.2.0 \\
+\midrule
+Lean package & absent from the manuscript, which kept the November 28 date & Table~\ref{tab:lean} lists all thirteen audited theorems \\
+Theorem names & the README ends the bijection names in \lean{_bijection} & the names end in \lean{_isBijection} \\
+Mode check & both verifiers reject the reversed forward scheme & both accept it as a forward scheme; \lean{verify_all.py} rejects it as a minimizer \\
+Method of $V_2$ & described as a count over all contexts & $V_2$ evaluates the walk identity~\eqref{eq:walks} \\
+Excess cycle & the README credits \lean{verify_all.py} with this check & that script has no such check; \lean{paper/make_figures.py} now performs it \\
+Prior result at $(4,3)$ & no archived solution & a solver log reaches 7,026 at its time limit; no solution file exists \\
+OptMini & attributed to \citet{shur2025} & the name belongs to separate software \citep{optminirepo} \\
+GreedyMini citation & journal data with a preprint DOI & the journal DOI is used \\
+Lift searches & cites \lean{lift_search2.cpp} & the program and its logs are not archived; the $8!$ enumeration is now repeated by the figure script \\
+Upstream lists & no mention of alternatives & two lists exist for $(5,2)$ and for $(5,4)$; only the first of each is lifted \\
+Archive DOI & the README labels the concept DOI as the v1.0.0 DOI & the concept DOI covers all versions \\
+\bottomrule
+\end{tabular}
+\caption{Corrections to the v1.1.0 manuscript and its documentation. None of them changes a certified count.}
+\label{tab:corrections}
+\end{table}
+
+\section*{Availability}
+
+The source repository is \url{https://github.com/hamiltoneyeinc/dna-minimizer-certs}. This version is assigned Zenodo DOI \doi{10.5281/zenodo.25334737}, and the concept DOI \doi{10.5281/zenodo.24637267} resolves to the latest version. Verifiers and scripts are released under the MIT License (file \texttt{LICENSE}). Witnesses, baselines, tables and this manuscript are released under CC-BY-4.0 (file \texttt{LICENSE-DATA}). That file also lists Lean~4 proofs under CC-BY-4.0, whereas the v1.1.0 archive description lists them under the MIT License; this paper follows the license file.
 
 \section*{Acknowledgments}
-We acknowledge Bryce Kille, Ragnar Groot Koerkamp, Todd Treangen, Shay Golan, Yaron Orenstein, and Arseny Shur for their foundational lower bounds, exact algorithms, and open benchmark datasets. Cloud-hosted AI systems (Gemini 4 Neon, OpenAI Codex/GPT-6.2, and Claude Opus 5.5) assisted with search code, clean-room verification, and drafting; the author takes full responsibility for all claims and artifacts.
 
-\bibliographystyle{plain}
+The author thanks Bryce Kille, Ragnar Groot Koerkamp, Todd Treangen, Shay Golan, Yaron Orenstein and Arseny Shur for the lower bounds, exact algorithms and open data on which this work rests. Cloud-hosted AI systems (Gemini 4 Neon, OpenAI Codex/GPT-6.2 and Claude Opus 5.5) assisted with search code, clean-room verification and drafting: Codex wrote $V_1$, and Claude Opus 5.5 wrote $V_2$. The author takes full responsibility for all claims and artifacts. This paper has not been formally peer reviewed.
+
+\bibliographystyle{plainnat}
 \bibliography{references}
+
 \end{document}

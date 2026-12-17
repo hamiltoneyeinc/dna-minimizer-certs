@@ -1,32 +1,39 @@
 {
-  "title": "Single-Strand DNA Minimizer Orders Meeting the Kille Forward-Scheme Lower Bound (sigma = 4)",
+  "title": "DNA Minimizer Orders Meeting the Forward-Scheme Lower Bound: Three Optimal and Two Near-Optimal Certificates",
   "upload_type": "software",
-  "version": "1.1.0",
-  "publication_date": "2026-11-30",
-  "description": "Five independently dual-verified native single-strand, non-canonical DNA (sigma = 4) k-mer minimizer orders (k = 1 mod w), now upgraded in v1.1.0 with a standalone zero-Mathlib Lean 4 (v4.33.1) kernel certification package (lean/DnaMinimizerCerts; zero sorry, zero native_decide, constructive axioms [propext, Quot.sound] only): proves the universal forward-scheme theorem (minimizer_is_forward), strict bijections for all 5 orders, and exact cyclic charged-context counts matching the Kille et al. (Bioinformatics 2025) forward-scheme lower-bound formula (gap 0) for (4,3,2)=616/1024, (4,4,3)=7024/16384, and (4,5,2)=9364/16384, alongside dual clean-room Python verifiers for all 5 orders including (4,5,4)=87385/262144 and (4,6,5)=1143921/4194304. Code/Lean/verifiers: MIT License; witnesses and manuscript: CC-BY-4.0. Repository: https://github.com/hamiltoneyeinc/dna-minimizer-certs",
+  "version": "1.2.0",
+  "publication_date": "2026-12-17",
+  "description": "A minimizer samples one k-mer from every window of w consecutive k-mers, and its density sets the size of the resulting index. Kille et al. (2025) proved a lower bound on the density of every forward sampling scheme, a class that contains all minimizers. This paper gives five explicit orders on DNA k-mers with k ≡ 1 (mod w) and certifies their exact charged-context counts by computer. Three orders meet the bound and are therefore optimal among all forward schemes: 616 of 1,024 contexts at (k,w)=(3,2), 7,024 of 16,384 at (4,3), and 9,364 of 16,384 at (5,2). Two more orders come close: 87,385 of 262,144 contexts at (5,4), one above the bound, and 1,143,921 of 4,194,304 at (6,5), seventeen above it. At (5,4) a single cycle of nine contexts carries the whole excess. All five orders use fewer charged contexts than DNA orders lifted from pinned GreedyMini binary orders, and none is a bit-plane product under any of the 24 encodings of nucleotides as bit pairs. Two separately written Python verifiers agree on every count. A Lean 4 package proves the three optimal counts and shows that all five rank tables are bijections. The two near-optimal counts rest on the Python verifiers alone. The results concern uniform random single-stranded sequences with leftmost tie-breaking.\n\nRelease v1.2.0 notes: Upgrades the manuscript to Rule 18 house style (11 pages, PDF SHA-256 423164323300a20e86e7715415c79eeb26df1ea0578882192b06be20ff2460e3), adds two pure Liberation Sans vector figures (paper/make_figures.py), documents the 13 audited Lean 4 theorems, and records all v1.1.0 documentation corrections in Table 8 while preserving all witnesses, baselines, verifiers, and Lean proofs byte-for-byte. Mixed-license release: verifiers and scripts under MIT (LICENSE); certified witnesses, baselines, Lean 4 proofs, and manuscript under CC-BY-4.0 (LICENSE-DATA).",
   "creators": [
     {
       "name": "Hamilton, Christopher",
-      "affiliation": "Independent Researcher"
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0007-5367-8615"
     }
   ],
   "license": "other-open",
-  "notes": "Mixed-license archive: verifiers and scripts under MIT (LICENSE); certified witness JSONs, baselines, and manuscript under CC-BY-4.0 (LICENSE-DATA).",
+  "notes": "Mixed-license archive: verifiers and scripts under MIT (LICENSE); certified witness JSONs, baselines, Lean 4 proofs, and manuscript under CC-BY-4.0 (LICENSE-DATA). Concept DOI: 10.5281/zenodo.24637267.",
   "keywords": [
     "DNA minimizers",
     "k-mer sampling",
     "forward sampling schemes",
     "bioinformatics",
+    "Lean 4",
     "exact verification"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/hamiltoneyeinc/dna-minimizer-certs/tree/v1.1.0",
+      "identifier": "https://github.com/hamiltoneyeinc/dna-minimizer-certs/tree/v1.2.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
       "identifier": "10.1093/bioinformatics/btae736",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btaf251",
       "relation": "references",
       "scheme": "doi"
     }
