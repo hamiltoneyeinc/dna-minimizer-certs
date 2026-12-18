@@ -56,11 +56,11 @@ python3 paper/make_figures.py
 
 - **Verifiers and scripts:** MIT License ([LICENSE](LICENSE)).
 - **Certified witnesses, baselines, Lean 4 proofs, tables, and manuscript (`paper/main.pdf`):** CC-BY-4.0 ([LICENSE-DATA](LICENSE-DATA)). *(Note: `v1.1.0` Zenodo metadata listed Lean proofs under MIT, while `LICENSE-DATA` lists them under CC-BY-4.0; `v1.2.0` follows `LICENSE-DATA`.)*
-- **Disclosure:** Optimality holds over all single-strand forward sampling schemes under uniform i.i.d. DNA sequences and leftmost tie-breaking for `(4,3,2)`, `(4,4,3)`, and `(4,5,2)` only; `(4,5,4)` and `(4,6,5)` are upper-bound witnesses (optimality open). Cloud-hosted AI systems (Gemini 4 Neon, OpenAI Codex/GPT-6.2, Claude Opus 5.5) assisted with search, clean-room verification, and drafting; not formally peer reviewed.
+- **Disclosure:** Optimality holds over all single-strand forward sampling schemes under uniform i.i.d. DNA sequences and leftmost tie-breaking for `(4,3,2)`, `(4,4,3)`, and `(4,5,2)` only; `(4,5,4)` and `(4,6,5)` are upper-bound witnesses (optimality open). Not formally peer reviewed. AI tools assisted with software implementation, verification scripting, and manuscript preparation. Every reported result passed independent deterministic checks, and the author takes full responsibility for all claims.
 
 ## Release History
 
-- **v1.2.0** (2026-12-17, `10.5281/zenodo.25334737`): Upgrades manuscript to Rule 18 house style (11 pages, two pure vector figures via `paper/make_figures.py`), documents the 13 audited Lean 4 theorems, and records all `v1.1.0` documentation corrections in Table 8 while preserving all witnesses, baselines, verifiers, and Lean proofs byte-for-byte.
+- **v1.2.0** (2026-12-17, `10.5281/zenodo.25334737`): Revises the manuscript presentation (11 pages, two pure vector figures via `paper/make_figures.py`), documents the 13 audited Lean 4 theorems, and records all `v1.1.0` documentation corrections in Table 8 while preserving all witnesses, baselines, verifiers, and Lean proofs byte-for-byte.
 - **v1.1.0** (2026-11-30, `10.5281/zenodo.24755036`): Added standalone zero-Mathlib Lean 4 package (`lean/DnaMinimizerCerts`).
 - **v1.0.0** (2026-11-28): Initial release of five dual-verified DNA minimizer witnesses and pinned GreedyMini baselines.
 

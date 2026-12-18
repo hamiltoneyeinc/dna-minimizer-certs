@@ -1,8 +1,8 @@
 # Audit Trail — Single-Strand DNA Minimizer Certificates (`sigma = 4`)
 
 ## Dual-Verifier Architecture
-1. **`verifiers/verifier_v1.py` (`sha256: b1c5fb59d1d5adb094ab7d64860d196bf1d25d79db3c0b2b49fbba3afedbba66`):** Direct exact cyclic context enumeration over all `4^(k+w)` contexts (Codex).
-2. **Blind `verifiers/verifier_v2.py` (`sha256: d2807424b8e8932c2244dccae85716c68f878797b0db0fb358be1734afbe297e`):** Independent de Bruijn $`L_j(y) R_{w-j}(y)`$ walk-counting identity authored solely from the mathematical specification (Claude Opus 5.5) without viewing solver or V1 code.
+1. **`verifiers/verifier_v1.py` (`sha256: b1c5fb59d1d5adb094ab7d64860d196bf1d25d79db3c0b2b49fbba3afedbba66`):** Direct exact cyclic context enumeration over all `4^(k+w)` contexts (drafted with an AI coding tool).
+2. **Blind `verifiers/verifier_v2.py` (`sha256: d2807424b8e8932c2244dccae85716c68f878797b0db0fb358be1734afbe297e`):** Independent de Bruijn $`L_j(y) R_{w-j}(y)`$ walk-counting identity authored solely from the mathematical specification (drafted with a second AI tool from a different vendor) without viewing solver or V1 code.
 
 Both verifiers pass `--self-test` (including exact arithmetic checks `rank[y] = (5y + 3) mod 4^k` -> `706` and `8,673`, Kille bound cross-checks, and tampered-permutation rejection) and agree identically across all 5 certified single-strand, non-canonical witnesses and all 5 pinned reproduced `OrensteinLab/Minimizers` (`GreedyMini`) binary-to-DNA baselines.
 
