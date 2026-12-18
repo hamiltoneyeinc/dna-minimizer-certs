@@ -4,7 +4,8 @@
 **Contact:** `christopherhamiltonresearch@gmail.com`  
 **Zenodo DOI (`v1.2.0`):** [`10.5281/zenodo.25334737`](https://doi.org/10.5281/zenodo.25334737) (Concept DOI: [`10.5281/zenodo.24637267`](https://doi.org/10.5281/zenodo.24637267); previous `v1.1.0`: [`10.5281/zenodo.24755036`](https://doi.org/10.5281/zenodo.24755036))  
 **Preprint PDF (11 pages, v1.2.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `1238b879c46794bed55ece1aca12c5903a59685d2181878e8b251cf85382113d`; [LaTeX source](paper/main.tex), [bibliography](paper/references.bib), [figure script](paper/make_figures.py))  
-**Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
+**Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/  
+**Companion lower-bound paper ($k \not\equiv 1 \pmod w$):** [`forward-sampling-bounds`](https://github.com/hamiltoneyeinc/forward-sampling-bounds) ([DOI `10.5281/zenodo.25392131`](https://doi.org/10.5281/zenodo.25392131))
 
 ## Abstract
 
